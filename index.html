@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Mauguio Carnon — Site Officiel</title>
+    <meta name="description" content="Site officiel de l'Union Sportive Mauguio Carnon. Football, Futsal, Beach Soccer, E-Sport. Sang et Or.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Teko:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sang: #C41E3A;
+            --sang-dark: #8B1A2B;
+            --sang-light: #E8304F;
+            --or: #D4A017;
+            --or-light: #F5D060;
+            --noir: #0A0A0A;
+            --noir-2: #111111;
+            --noir-3: #1A1A1A;
+            --noir-4: #222222;
+            --noir-5: #2A2A2A;
+            --blanc: #FFFFFF;
+            --gris: #888888;
+            --gris-clair: #AAAAAA;
+            --gris-tres-clair: #CCCCCC;
+            --vert: #00C853;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-heading: 'Teko', sans-serif;
+            --font-body: 'Barlow', sans-serif;
+            --font-condensed: 'Barlow Condensed', sans-serif;
+            --nav-height: 70px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { font-family: var(--font-body); background: var(--noir); color: var(--blanc); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        ul { list-style: none; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--noir); }
+        ::-webkit-scrollbar-thumb { background: var(--sang); border-radius: 3px; }
+
+        /* NAV */
+        .nav { position: fixed; top:0; left:0; right:0; z-index:1000; height: var(--nav-height); display:flex; align-items:center; justify-content:space-between; padding:0 2rem; transition: all 0.4s; background: rgba(10,10,10,0.7); backdrop-filter: blur(12px); }
+        .nav.scrolled { background: rgba(10,10,10,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.6); }
+        .nav-left { display: flex; align-items: center; gap: 0.7rem; }
+        .nav-logo { height: 45px; width: auto; border-radius: 4px; }
+        .nav-club-name { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.05em; }
+        .nav-club-name span { color: var(--or); }
+        .nav-links { display: flex; gap: 0; }
+        .nav-links a { font-family: var(--font-condensed); font-weight: 600; font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.75); padding: 0 1rem; height: var(--nav-height); display: flex; align-items: center; position: relative; transition: color 0.3s; }
+        .nav-links a::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:0; height:3px; background:var(--sang); transition:width 0.3s; }
+        .nav-links a:hover { color: var(--blanc); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 60%; }
+        .nav-links a.active { color: var(--blanc); }
+        .nav-cta { padding: 0.55rem 1.4rem; background: var(--sang); color: var(--blanc); font-family: var(--font-condensed); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; clip-path: polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); transition: all 0.3s; }
+        .nav-cta:hover { background: var(--sang-light); transform: translateY(-1px); }
+        .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:5px; z-index:1001; }
+        .hamburger span { display:block; width:26px; height:2px; background:var(--blanc); transition: all 0.3s; }
+        .hamburger.active span:nth-child(1){ transform:rotate(45deg) translate(5px,5px); }
+        .hamburger.active span:nth-child(2){ opacity:0; }
+        .hamburger.active span:nth-child(3){ transform:rotate(-45deg) translate(5px,-5px); }
+        .mobile-menu { display:none; position:fixed; inset:0; background:var(--noir); z-index:999; flex-direction:column; justify-content:center; align-items:center; gap:1.5rem; opacity:0; pointer-events:none; transition:opacity 0.4s; }
+        .mobile-menu.active { opacity:1; pointer-events:all; }
+        .mobile-menu a { font-family:var(--font-display); font-size:2.2rem; letter-spacing:0.08em; }
+        .mobile-menu a:hover { color: var(--sang); }
+
+        /* HERO */
+        .hero { position:relative; height:85vh; min-height:550px; display:flex; align-items:center; overflow:hidden; margin-top: var(--nav-height); }
+        .hero-bg { position:absolute; inset:0; z-index:0; }
+        .hero-bg img { width:100%; height:100%; object-fit:cover; }
+        .hero-overlay { position:absolute; inset:0; z-index:1; background: linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.5) 40%, rgba(196,30,58,0.3) 100%); }
+        .hero-overlay::after { content:''; position:absolute; bottom:0; left:0; right:0; height:200px; background: linear-gradient(to top, var(--noir), transparent); }
+        .hero-diagonal { position:absolute; top:-20%; right:-5%; width:50%; height:140%; background:var(--sang); transform:skewX(-12deg); opacity:0.12; z-index:1; }
+        .hero-content { position:relative; z-index:2; padding:0 5%; max-width:750px; }
+        .hero-badge { display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 1rem; background:rgba(212,160,23,0.15); border:1px solid rgba(212,160,23,0.3); font-family:var(--font-condensed); font-weight:600; font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--or); margin-bottom:1.2rem; clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,6px 100%,0 calc(100% - 6px)); }
+        .hero-badge .pulse { width:7px; height:7px; background:var(--or); border-radius:50%; animation:pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.5)} }
+        .hero-title { font-family:var(--font-display); font-size:clamp(3rem,9vw,6.5rem); line-height:0.95; letter-spacing:0.02em; margin-bottom:1rem; animation:fadeUp .8s .3s both; }
+        .hero-title .gold { color:var(--or); }
+        .hero-sub { font-family:var(--font-body); font-weight:300; font-size:1.1rem; color:rgba(255,255,255,0.7); line-height:1.6; max-width:480px; margin-bottom:2rem; animation:fadeUp .8s .5s both; }
+        .hero-buttons { display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp .8s .7s both; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+
+        /* BUTTONS */
+        .btn { display:inline-flex; align-items:center; gap:0.5rem; padding:0.8rem 1.8rem; font-family:var(--font-condensed); font-size:0.95rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; border:none; cursor:pointer; transition:all 0.3s; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px)); }
+        .btn-primary { background:var(--sang); color:var(--blanc); }
+        .btn-primary:hover { background:var(--sang-light); transform:translateY(-2px); box-shadow:0 8px 25px rgba(196,30,58,0.35); }
+        .btn-outline { background:transparent; color:var(--or); border:2px solid var(--or); }
+        .btn-outline:hover { background:var(--or); color:var(--noir); }
+        .btn-sm { padding:0.5rem 1.2rem; font-size:0.82rem; }
+
+        /* TICKER - Résultats défilants */
+        .ticker-bar { background:var(--sang-dark); overflow:hidden; padding:0.5rem 0; position:relative; }
+        .ticker-track { display:flex; animation:ticker 40s linear infinite; white-space:nowrap; }
+        .ticker-item { display:inline-flex; align-items:center; gap:0.6rem; padding:0 2rem; font-family:var(--font-condensed); font-weight:600; font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase; flex-shrink:0; }
+        .ticker-score { color:var(--or); font-family:var(--font-display); font-size:1.1rem; }
+        .ticker-dot { width:4px; height:4px; background:var(--or); border-radius:50%; opacity:0.5; }
+        @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+        /* SECTION COMMONS */
+        .section-padding { padding:5rem 5%; }
+        .container { max-width:1200px; margin:0 auto; }
+        .section-header { margin-bottom:3rem; }
+        .section-header.center { text-align:center; }
+        .section-subtitle { font-family:var(--font-heading); font-size:1.2rem; font-weight:400; color:var(--or); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.3rem; }
+        .section-title { font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.8rem); letter-spacing:0.04em; line-height:1; }
+        .accent-line { width:50px; height:3px; background:linear-gradient(90deg,var(--sang),var(--or)); margin:1rem 0 0; }
+        .accent-line.center { margin-left:auto; margin-right:auto; }
+        .angular-top { position:absolute; top:-1px; left:0; right:0; overflow:hidden; height:60px; z-index:5; }
+        .angular-top svg { width:100%; height:100%; display:block; }
+
+        /* MATCHS LIVE SECTION */
+        .matchs-section { background:var(--noir-2); position:relative; }
+        .matchs-tabs { display:flex; gap:0; margin-bottom:2rem; border-bottom:2px solid var(--noir-4); }
+        .matchs-tab { padding:0.8rem 1.5rem; font-family:var(--font-condensed); font-weight:600; font-size:0.9rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gris); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.3s; background:none; border-top:none; border-left:none; border-right:none; }
+        .matchs-tab:hover { color:var(--blanc); }
+        .matchs-tab.active { color:var(--blanc); border-bottom-color:var(--sang); }
+        .matchs-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:1.2rem; }
+        .match-card { background:var(--noir-3); border-left:3px solid var(--noir-5); overflow:hidden; transition:all 0.3s; cursor:pointer; }
+        .match-card:hover { border-left-color:var(--sang); transform:translateX(4px); background:var(--noir-4); }
+        .match-card-header { display:flex; justify-content:space-between; align-items:center; padding:0.7rem 1.2rem; background:rgba(0,0,0,0.3); }
+        .match-competition { font-family:var(--font-condensed); font-weight:500; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gris); }
+        .match-date { font-family:var(--font-condensed); font-size:0.75rem; color:var(--or); letter-spacing:0.05em; }
+        .match-body { display:flex; align-items:center; padding:1rem 1.2rem; gap:0.8rem; }
+        .match-team { flex:1; display:flex; align-items:center; gap:0.7rem; }
+        .match-team.right { justify-content:flex-end; text-align:right; flex-direction:row-reverse; }
+        .match-team-logo { width:36px; height:36px; border-radius:50%; background:var(--noir-5); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
+        .match-team-logo img { width:100%; height:100%; object-fit:cover; }
+        .match-team-logo.usmc { background: linear-gradient(135deg, var(--sang-dark), var(--sang)); }
+        .match-team-name { font-family:var(--font-condensed); font-weight:600; font-size:0.95rem; text-transform:uppercase; letter-spacing:0.03em; }
+        .match-team-name.highlight { color:var(--or); }
+        .match-score-box { display:flex; align-items:center; gap:0.3rem; min-width:70px; justify-content:center; }
+        .match-score-num { font-family:var(--font-display); font-size:1.8rem; width:32px; text-align:center; }
+        .match-score-sep { color:var(--gris); font-size:0.8rem; }
+        .match-vs { font-family:var(--font-display); font-size:1rem; color:var(--gris); padding:0 0.5rem; }
+        .match-footer { padding:0.5rem 1.2rem; background:rgba(0,0,0,0.2); display:flex; justify-content:space-between; align-items:center; }
+        .match-detail-link { font-family:var(--font-condensed); font-size:0.75rem; color:var(--sang); letter-spacing:0.08em; text-transform:uppercase; transition:color 0.3s; }
+        .match-detail-link:hover { color:var(--sang-light); }
+        .match-location { font-family:var(--font-condensed); font-size:0.72rem; color:var(--gris); letter-spacing:0.05em; }
+        .match-status { display:inline-flex; align-items:center; gap:0.3rem; font-family:var(--font-condensed); font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:0.15rem 0.5rem; border-radius:2px; }
+        .match-status.win { background:rgba(0,200,83,0.15); color:var(--vert); }
+        .match-status.loss { background:rgba(196,30,58,0.15); color:var(--sang-light); }
+        .match-status.draw { background:rgba(212,160,23,0.15); color:var(--or); }
+        .match-status.upcoming { background:rgba(255,255,255,0.08); color:var(--gris-clair); }
+        .match-scorers { padding:0.4rem 1.2rem; background:rgba(0,200,83,0.05); font-size:0.78rem; color:var(--gris-clair); display:flex; align-items:center; gap:0.4rem; }
+        .match-scorers svg { flex-shrink:0; }
+
+        /* CLASSEMENT */
+        .classement-section { background:var(--noir); position:relative; }
+        .classement-table { width:100%; border-collapse:collapse; }
+        .classement-table th { font-family:var(--font-condensed); font-weight:600; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gris); padding:0.8rem 0.6rem; border-bottom:2px solid var(--noir-4); text-align:center; }
+        .classement-table th:nth-child(2) { text-align:left; }
+        .classement-table td { padding:0.7rem 0.6rem; border-bottom:1px solid var(--noir-3); text-align:center; font-family:var(--font-condensed); font-size:0.92rem; }
+        .classement-table td:nth-child(2) { text-align:left; font-weight:600; letter-spacing:0.03em; }
+        .classement-table tr { transition:background 0.2s; }
+        .classement-table tr:hover { background:var(--noir-3); }
+        .classement-table tr.highlight { background:rgba(196,30,58,0.1); }
+        .classement-table tr.highlight td { color:var(--or); font-weight:700; }
+        .classement-pos { font-family:var(--font-display); font-size:1.1rem; }
+        .classement-pts { font-family:var(--font-display); font-size:1.2rem; color:var(--or); }
+        .form-dots { display:flex; gap:3px; justify-content:center; }
+        .form-dot { width:16px; height:16px; border-radius:2px; font-family:var(--font-condensed); font-size:0.65rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+        .form-dot.w { background:var(--vert); color:var(--noir); }
+        .form-dot.d { background:var(--or); color:var(--noir); }
+        .form-dot.l { background:var(--sang); color:var(--blanc); }
+
+        /* EQUIPES */
+        .equipes-section { background:var(--noir-2); position:relative; }
+        .equipes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+        .equipe-card { position:relative; overflow:hidden; height:320px; cursor:pointer; clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%); }
+        .equipe-card-bg { position:absolute; inset:0; transition:transform 0.6s; }
+        .equipe-card-bg img { width:100%; height:100%; object-fit:cover; }
+        .equipe-card:hover .equipe-card-bg { transform:scale(1.08); }
+        .equipe-card-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 50%, transparent 100%); z-index:1; }
+        .equipe-card-content { position:absolute; bottom:0; left:0; right:0; padding:1.5rem; z-index:2; }
+        .equipe-card-category { font-family:var(--font-condensed); font-weight:600; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--or); margin-bottom:0.3rem; }
+        .equipe-card-name { font-family:var(--font-display); font-size:1.8rem; letter-spacing:0.04em; margin-bottom:0.3rem; }
+        .equipe-card-record { font-family:var(--font-condensed); font-size:0.85rem; color:var(--gris-clair); }
+        .equipe-card-record strong { color:var(--vert); }
+        .equipe-card-badge { position:absolute; top:1rem; right:1rem; z-index:2; padding:0.3rem 0.7rem; background:var(--sang); font-family:var(--font-condensed); font-weight:600; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; }
+
+        /* ACTUS */
+        .actus-section { background:var(--noir); position:relative; }
+        .actus-featured { display:grid; grid-template-columns:1.3fr 1fr; gap:2rem; margin-bottom:2rem; }
+        .actu-card-big { position:relative; overflow:hidden; height:420px; clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%); cursor:pointer; }
+        .actu-card-big img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s; }
+        .actu-card-big:hover img { transform:scale(1.05); }
+        .actu-card-big-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%); z-index:1; }
+        .actu-card-big-content { position:absolute; bottom:0; left:0; right:0; padding:2rem; z-index:2; }
+        .actu-tag { display:inline-block; padding:0.2rem 0.6rem; background:var(--sang); font-family:var(--font-condensed); font-weight:600; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.7rem; }
+        .actu-card-big-content h3 { font-family:var(--font-display); font-size:2rem; letter-spacing:0.03em; line-height:1.1; margin-bottom:0.5rem; }
+        .actu-card-big-content p { font-size:0.9rem; color:var(--gris-clair); line-height:1.5; }
+        .actu-date-text { font-family:var(--font-condensed); font-size:0.78rem; color:var(--or); letter-spacing:0.08em; margin-bottom:0.3rem; }
+        .actu-side-list { display:flex; flex-direction:column; gap:1rem; }
+        .actu-card-sm { display:flex; gap:1rem; background:var(--noir-3); padding:1rem; transition:all 0.3s; cursor:pointer; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%); }
+        .actu-card-sm:hover { background:var(--noir-4); transform:translateX(4px); }
+        .actu-card-sm-img { width:100px; min-width:100px; height:80px; overflow:hidden; }
+        .actu-card-sm-img img { width:100%; height:100%; object-fit:cover; }
+        .actu-card-sm-body h4 { font-family:var(--font-heading); font-size:1.15rem; font-weight:600; letter-spacing:0.04em; line-height:1.2; margin-bottom:0.3rem; text-transform:uppercase; }
+        .actu-card-sm-body .actu-date-text { margin-bottom:0; }
+
+        /* GALERIE */
+        .galerie-section { background:var(--noir-2); position:relative; }
+        .galerie-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:220px; gap:0.5rem; }
+        .galerie-item { position:relative; overflow:hidden; cursor:pointer; }
+        .galerie-item:nth-child(1) { grid-column:span 2; grid-row:span 2; }
+        .galerie-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+        .galerie-item:hover img { transform:scale(1.08); }
+        .galerie-item::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(10,10,10,0.7),transparent 50%); opacity:0; transition:opacity 0.4s; }
+        .galerie-item:hover::after { opacity:1; }
+        .galerie-item-label { position:absolute; bottom:0.8rem; left:0.8rem; z-index:2; font-family:var(--font-condensed); font-weight:600; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; opacity:0; transform:translateY(8px); transition:all 0.4s; }
+        .galerie-item:hover .galerie-item-label { opacity:1; transform:translateY(0); }
+        .galerie-album-badge { position:absolute; top:0.6rem; left:0.6rem; z-index:2; padding:0.2rem 0.5rem; background:rgba(10,10,10,0.7); font-family:var(--font-condensed); font-size:0.7rem; color:var(--or); letter-spacing:0.08em; display:flex; align-items:center; gap:0.3rem; }
+
+        /* CLUB */
+        .club-section { background:var(--noir); position:relative; }
+        .club-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+        .club-text p { font-size:0.98rem; line-height:1.7; color:var(--gris-clair); margin-bottom:1rem; }
+        .club-text strong { color:var(--or); }
+        .club-motto { font-family:var(--font-display); font-size:1.8rem; color:var(--sang); letter-spacing:0.05em; margin:1.5rem 0; padding-left:1.2rem; border-left:3px solid var(--sang); }
+        .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:2rem; }
+        .stat-card { background:var(--noir-3); padding:1.5rem 1rem; text-align:center; position:relative; overflow:hidden; }
+        .stat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--sang),var(--or)); }
+        .stat-number { font-family:var(--font-display); font-size:2.8rem; line-height:1; background:linear-gradient(135deg,var(--or),var(--or-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .stat-label { font-family:var(--font-condensed); font-size:0.82rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--gris); margin-top:0.2rem; }
+        .club-photo-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+        .club-photo { overflow:hidden; height:200px; }
+        .club-photo:first-child { grid-column:span 2; height:260px; }
+        .club-photo img { width:100%; height:100%; object-fit:cover; transition:transform 0.5s; }
+        .club-photo:hover img { transform:scale(1.05); }
+
+        /* ORGANIGRAMME */
+        .orga-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; margin-top:2rem; }
+        .orga-card { background:var(--noir-3); padding:1.2rem; text-align:center; border-top:2px solid var(--sang); }
+        .orga-role { font-family:var(--font-condensed); font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--or); margin-bottom:0.3rem; }
+        .orga-name { font-family:var(--font-heading); font-size:1.2rem; font-weight:600; }
+
+        /* PARTENAIRES */
+        .partenaires-section { background:var(--noir-2); position:relative; }
+        .partenaires-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1.5rem; }
+        .partenaire-item { background:var(--noir-3); height:90px; display:flex; align-items:center; justify-content:center; opacity:0.6; transition:all 0.3s; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+        .partenaire-item:hover { opacity:1; background:var(--noir-4); transform:translateY(-2px); }
+        .partenaire-item span { font-family:var(--font-condensed); font-weight:700; font-size:0.9rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gris-clair); }
+
+        /* CONTACT */
+        .contact-section { background:var(--noir); position:relative; }
+        .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
+        .contact-item { display:flex; gap:1rem; margin-bottom:1.5rem; }
+        .contact-icon { width:44px; height:44px; min-width:44px; background:var(--noir-3); display:flex; align-items:center; justify-content:center; clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); }
+        .contact-icon svg { width:18px; height:18px; fill:var(--or); }
+        .contact-label { font-family:var(--font-condensed); font-weight:600; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--or); margin-bottom:0.2rem; }
+        .contact-value { font-size:0.95rem; color:var(--gris-clair); line-height:1.4; }
+        .contact-socials { display:flex; gap:0.8rem; margin-top:1.5rem; }
+        .social-link { width:42px; height:42px; background:var(--noir-3); display:flex; align-items:center; justify-content:center; clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px)); transition:all 0.3s; }
+        .social-link:hover { background:var(--sang); transform:translateY(-2px); }
+        .social-link svg { width:16px; height:16px; fill:var(--blanc); }
+        .contact-form { display:flex; flex-direction:column; gap:1rem; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .form-group label { display:block; font-family:var(--font-condensed); font-weight:600; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gris-clair); margin-bottom:0.4rem; }
+        .form-group input,.form-group textarea,.form-group select { width:100%; background:var(--noir-3); border:1px solid var(--noir-5); color:var(--blanc); padding:0.75rem 0.9rem; font-family:var(--font-body); font-size:0.9rem; outline:none; transition:border-color 0.3s; }
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--sang); }
+        .form-group textarea { resize:vertical; min-height:100px; }
+
+        /* FOOTER */
+        .footer { background:var(--noir-2); border-top:1px solid var(--noir-4); padding:3.5rem 5% 1.5rem; }
+        .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:2.5rem; margin-bottom:2.5rem; }
+        .footer-brand p { color:var(--gris); font-size:0.85rem; line-height:1.5; margin-top:0.8rem; max-width:280px; }
+        .footer-col h4 { font-family:var(--font-heading); font-size:1.1rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--or); margin-bottom:1rem; }
+        .footer-col a { display:block; font-size:0.85rem; color:var(--gris); margin-bottom:0.5rem; transition:color 0.3s; }
+        .footer-col a:hover { color:var(--blanc); }
+        .footer-bottom { border-top:1px solid var(--noir-4); padding-top:1.5rem; display:flex; justify-content:space-between; font-size:0.78rem; color:var(--gris); }
+
+        /* LIGHTBOX */
+        .lightbox { position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:10000; display:none; justify-content:center; align-items:center; cursor:zoom-out; }
+        .lightbox.active { display:flex; }
+        .lightbox img { max-width:90vw; max-height:90vh; object-fit:contain; }
+        .lightbox-close { position:absolute; top:1.5rem; right:1.5rem; width:40px; height:40px; background:var(--sang); border:none; color:var(--blanc); font-size:1.5rem; cursor:pointer; display:flex; align-items:center; justify-content:center; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px)); }
+
+        /* PAGE TRANSITIONS */
+        .reveal { opacity:0; transform:translateY(30px); transition:all 0.7s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+
+        /* RESPONSIVE */
+        @media(max-width:1024px){
+            .nav-links,.nav-cta{display:none}
+            .hamburger{display:flex}
+            .mobile-menu{display:flex}
+            .matchs-grid{grid-template-columns:1fr}
+            .actus-featured{grid-template-columns:1fr}
+            .actu-card-big{height:300px}
+            .club-grid{grid-template-columns:1fr}
+            .contact-grid{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr 1fr}
+            .galerie-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+            .stats-row{grid-template-columns:1fr 1fr}
+            .equipes-grid{grid-template-columns:1fr 1fr}
+            .classement-table{font-size:0.8rem}
+        }
+        @media(max-width:768px){
+            .nav{padding:0 1rem}
+            .section-padding{padding:3.5rem 4%}
+            .galerie-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+            .galerie-item:nth-child(1){grid-column:span 2}
+            .partenaires-grid{grid-template-columns:repeat(3,1fr)}
+            .form-row{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr;gap:1.5rem}
+            .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center}
+            .hero{height:70vh;min-height:450px}
+            .stats-row{grid-template-columns:1fr 1fr}
+            .equipes-grid{grid-template-columns:1fr}
+            .equipe-card{height:250px}
+            .orga-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:480px){
+            .galerie-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+            .galerie-item:nth-child(1){grid-column:span 1;grid-row:span 1}
+            .partenaires-grid{grid-template-columns:1fr 1fr}
+            .stats-row{grid-template-columns:1fr}
+            .matchs-tabs{overflow-x:auto}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-left">
+        <img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC Logo" class="nav-logo">
+        <div class="nav-club-name">US MAUGUIO <span>CARNON</span></div>
+    </div>
+    <div class="nav-links">
+        <a href="#hero" class="active">Accueil</a>
+        <a href="#matchs">Matchs</a>
+        <a href="#classement">Classement</a>
+        <a href="#equipes">Equipes</a>
+        <a href="#actus">Actus</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#club">Le Club</a>
+        <a href="#partenaires">Partenaires</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Rejoins-nous</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#hero">Accueil</a><a href="#matchs">Matchs</a><a href="#classement">Classement</a><a href="#equipes">Equipes</a><a href="#actus">Actus</a><a href="#galerie">Galerie</a><a href="#club">Le Club</a><a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-bg">
+        <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18__tbmdgw.jpg" alt="USMC en action">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-diagonal"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><span class="pulse"></span> Saison 2025 — 2026</div>
+        <h1 class="hero-title">US MAUGUIO<br><span class="gold">CARNON</span></h1>
+        <p class="hero-sub">Debout toujours. Ensemble plus haut. <strong style="color:var(--or)">Sang et Or</strong> — Club de football de l'Hérault, 21 équipes, une seule passion.</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Rejoindre le club <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a href="#equipes" class="btn btn-outline">Nos Equipes</a>
+        </div>
+    </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+    <div class="ticker-track">
+        <div class="ticker-item"><span>Seniors R3</span> USMC <span class="ticker-score">3 - 1</span> Agde <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U18 R2</span> USMC <span class="ticker-score">2 - 0</span> Perpignan <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U14 R1</span> USMC <span class="ticker-score">4 - 0</span> Fabrègues <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>Seniors D3</span> USMC <span class="ticker-score">3 - 2</span> Castries <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U15 R1</span> Mhsc <span class="ticker-score">2 - 1</span> USMC <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U19 Coupe</span> USMC <span class="ticker-score">3 - 0</span> Nîmes <span class="ticker-dot"></span></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="ticker-item"><span>Seniors R3</span> USMC <span class="ticker-score">3 - 1</span> Agde <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U18 R2</span> USMC <span class="ticker-score">2 - 0</span> Perpignan <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U14 R1</span> USMC <span class="ticker-score">4 - 0</span> Fabrègues <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>Seniors D3</span> USMC <span class="ticker-score">3 - 2</span> Castries <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U15 R1</span> Mhsc <span class="ticker-score">2 - 1</span> USMC <span class="ticker-dot"></span></div>
+        <div class="ticker-item"><span>U19 Coupe</span> USMC <span class="ticker-score">3 - 0</span> Nîmes <span class="ticker-dot"></span></div>
+    </div>
+</div>
+
+<!-- MATCHS -->
+<section class="matchs-section section-padding" id="matchs">
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-subtitle">Calendrier & Résultats</div>
+            <h2 class="section-title">Matchs</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="matchs-tabs" id="matchsTabs">
+            <button class="matchs-tab active" data-tab="upcoming">Prochains Matchs</button>
+            <button class="matchs-tab" data-tab="results">Derniers Résultats</button>
+        </div>
+
+        <!-- PROCHAINS MATCHS -->
+        <div class="matchs-grid reveal" id="tab-upcoming">
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">Seniors — Régional 3</span>
+                    <span class="match-date">Sam. 15 Mars — 15h00</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <span class="match-vs">VS</span>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Baillargues</span>
+                    </div>
+                </div>
+                <div class="match-footer">
+                    <span class="match-status upcoming">A venir</span>
+                    <span class="match-location">Stade G. Baissette — Domicile</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">U18 — Régional 2</span>
+                    <span class="match-date">Sam. 15 Mars — 13h00</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Elne FC</span>
+                    </div>
+                    <span class="match-vs">VS</span>
+                    <div class="match-team right">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                </div>
+                <div class="match-footer">
+                    <span class="match-status upcoming">A venir</span>
+                    <span class="match-location">Déplacement</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">U14 — Régional 1</span>
+                    <span class="match-date">Dim. 16 Mars — 10h00</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <span class="match-vs">VS</span>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Sète FC</span>
+                    </div>
+                </div>
+                <div class="match-footer">
+                    <span class="match-status upcoming">A venir</span>
+                    <span class="match-location">Stade G. Baissette — Domicile</span>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">U15 — Régional 1</span>
+                    <span class="match-date">Dim. 16 Mars — 14h00</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <span class="match-vs">VS</span>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Mèze Stade</span>
+                    </div>
+                </div>
+                <div class="match-footer">
+                    <span class="match-status upcoming">A venir</span>
+                    <span class="match-location">Stade G. Baissette — Domicile</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTATS -->
+        <div class="matchs-grid" id="tab-results" style="display:none">
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">Seniors — Régional 3 — J17</span>
+                    <span class="match-date">Sam. 8 Mars 2026</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <div class="match-score-box">
+                        <span class="match-score-num">3</span>
+                        <span class="match-score-sep">—</span>
+                        <span class="match-score-num">0</span>
+                    </div>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Perpignan OC</span>
+                    </div>
+                </div>
+                <div class="match-scorers">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--vert)"><circle cx="12" cy="12" r="10"/></svg>
+                    Victoire à domicile — 165 photos disponibles
+                </div>
+                <div class="match-footer">
+                    <span class="match-status win">Victoire</span>
+                    <a href="#galerie" class="match-detail-link">Voir les photos &rarr;</a>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">CDH U14 — 1/4 de Finale</span>
+                    <span class="match-date">Mer. 11 Mars 2026</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <div class="match-score-box">
+                        <span class="match-score-num">4</span>
+                        <span class="match-score-sep">—</span>
+                        <span class="match-score-num">0</span>
+                    </div>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">AS Fabrègues</span>
+                    </div>
+                </div>
+                <div class="match-scorers">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--vert)"><circle cx="12" cy="12" r="10"/></svg>
+                    Qualification en demi-finale ! — 73 photos
+                </div>
+                <div class="match-footer">
+                    <span class="match-status win">Victoire</span>
+                    <a href="#galerie" class="match-detail-link">Voir les photos &rarr;</a>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">Coupe Occitanie U19</span>
+                    <span class="match-date">Mar. 3 Mars 2026</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <div class="match-score-box">
+                        <span class="match-score-num">3</span>
+                        <span class="match-score-sep">—</span>
+                        <span class="match-score-num">0</span>
+                    </div>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">Nîmes Mas de Mingue</span>
+                    </div>
+                </div>
+                <div class="match-scorers">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--vert)"><circle cx="12" cy="12" r="10"/></svg>
+                    Belle prestation des U19 en Coupe d'Occitanie
+                </div>
+                <div class="match-footer">
+                    <span class="match-status win">Victoire</span>
+                    <a href="#galerie" class="match-detail-link">Voir les photos &rarr;</a>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">Seniors D3</span>
+                    <span class="match-date">Dim. 2 Mars 2026</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                    <div class="match-score-box">
+                        <span class="match-score-num">3</span>
+                        <span class="match-score-sep">—</span>
+                        <span class="match-score-num">2</span>
+                    </div>
+                    <div class="match-team right">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">AV Castries</span>
+                    </div>
+                </div>
+                <div class="match-scorers">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--vert)"><circle cx="12" cy="12" r="10"/></svg>
+                    Victoire en réserve — 195 photos disponibles
+                </div>
+                <div class="match-footer">
+                    <span class="match-status win">Victoire</span>
+                    <a href="#galerie" class="match-detail-link">Voir les photos &rarr;</a>
+                </div>
+            </div>
+            <div class="match-card">
+                <div class="match-card-header">
+                    <span class="match-competition">U15 R1 — 15e journée</span>
+                    <span class="match-date">Dim. 16 Fév 2026</span>
+                </div>
+                <div class="match-body">
+                    <div class="match-team">
+                        <div class="match-team-logo"></div>
+                        <span class="match-team-name">MHSC</span>
+                    </div>
+                    <div class="match-score-box">
+                        <span class="match-score-num">2</span>
+                        <span class="match-score-sep">—</span>
+                        <span class="match-score-num">1</span>
+                    </div>
+                    <div class="match-team right">
+                        <div class="match-team-logo usmc"><img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC"></div>
+                        <span class="match-team-name highlight">USMC</span>
+                    </div>
+                </div>
+                <div class="match-scorers">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--sang)"><circle cx="12" cy="12" r="10"/></svg>
+                    Défaite au Grammont face au MHSC
+                </div>
+                <div class="match-footer">
+                    <span class="match-status loss">Défaite</span>
+                    <a href="#galerie" class="match-detail-link">Voir les photos &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CLASSEMENT -->
+<section class="classement-section section-padding" id="classement">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,60 1440,0 1440,0 0,0" fill="var(--noir-2)"/></svg></div>
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-subtitle">Régional 3 — Poule B</div>
+            <h2 class="section-title">Classement Seniors</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div style="overflow-x:auto" class="reveal">
+        <table class="classement-table">
+            <thead>
+                <tr>
+                    <th style="width:40px">Pos</th>
+                    <th>Club</th>
+                    <th style="width:50px">Pts</th>
+                    <th>MJ</th>
+                    <th>V</th>
+                    <th>N</th>
+                    <th>D</th>
+                    <th>BP</th>
+                    <th>BC</th>
+                    <th>Diff</th>
+                    <th style="width:100px">Forme</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="classement-pos">1</td>
+                    <td>FC Claira St Laurent</td>
+                    <td class="classement-pts">36</td>
+                    <td>15</td><td>12</td><td>1</td><td>2</td><td>43</td><td>21</td>
+                    <td style="color:var(--vert)">+22</td>
+                    <td><div class="form-dots"><span class="form-dot w">V</span><span class="form-dot w">V</span><span class="form-dot w">V</span><span class="form-dot d">N</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">2</td>
+                    <td>Mèze Stade FC</td>
+                    <td class="classement-pts">29</td>
+                    <td>14</td><td>9</td><td>2</td><td>3</td><td>30</td><td>21</td>
+                    <td style="color:var(--vert)">+9</td>
+                    <td><div class="form-dots"><span class="form-dot w">V</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">3</td>
+                    <td>Ent. St Clément Montf.</td>
+                    <td class="classement-pts">25</td>
+                    <td>16</td><td>7</td><td>4</td><td>5</td><td>35</td><td>25</td>
+                    <td style="color:var(--vert)">+10</td>
+                    <td><div class="form-dots"><span class="form-dot d">N</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot d">N</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">4</td>
+                    <td>Jacou Clapiers FA</td>
+                    <td class="classement-pts">24</td>
+                    <td>15</td><td>7</td><td>3</td><td>5</td><td>27</td><td>18</td>
+                    <td style="color:var(--vert)">+9</td>
+                    <td><div class="form-dots"><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">5</td>
+                    <td>Fabrègues AS</td>
+                    <td class="classement-pts">23</td>
+                    <td>15</td><td>6</td><td>5</td><td>4</td><td>29</td><td>25</td>
+                    <td style="color:var(--vert)">+4</td>
+                    <td><div class="form-dots"><span class="form-dot d">N</span><span class="form-dot d">N</span><span class="form-dot w">V</span><span class="form-dot w">V</span><span class="form-dot d">N</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">6</td>
+                    <td>Elne FC</td>
+                    <td class="classement-pts">22</td>
+                    <td>15</td><td>6</td><td>4</td><td>5</td><td>25</td><td>21</td>
+                    <td style="color:var(--vert)">+4</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot w">V</span><span class="form-dot d">N</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">7</td>
+                    <td>Puissalicon Magalas</td>
+                    <td class="classement-pts">22</td>
+                    <td>16</td><td>7</td><td>1</td><td>8</td><td>24</td><td>32</td>
+                    <td style="color:var(--sang)">-8</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span></div></td>
+                </tr>
+                <tr class="highlight">
+                    <td class="classement-pos">8</td>
+                    <td>MAUGUIO CARNON US</td>
+                    <td class="classement-pts">19</td>
+                    <td>15</td><td>7</td><td>0</td><td>8</td><td>30</td><td>28</td>
+                    <td style="color:var(--vert)">+2</td>
+                    <td><div class="form-dots"><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">9</td>
+                    <td>Baillargues St Brès</td>
+                    <td class="classement-pts">18</td>
+                    <td>15</td><td>5</td><td>3</td><td>7</td><td>25</td><td>31</td>
+                    <td style="color:var(--sang)">-6</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot d">N</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">10</td>
+                    <td>FC Corbières Médit.</td>
+                    <td class="classement-pts">17</td>
+                    <td>15</td><td>5</td><td>2</td><td>8</td><td>24</td><td>27</td>
+                    <td style="color:var(--sang)">-3</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span><span class="form-dot w">V</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">11</td>
+                    <td>Perpignan OC</td>
+                    <td class="classement-pts">16</td>
+                    <td>16</td><td>3</td><td>7</td><td>6</td><td>18</td><td>24</td>
+                    <td style="color:var(--sang)">-6</td>
+                    <td><div class="form-dots"><span class="form-dot d">N</span><span class="form-dot l">D</span><span class="form-dot d">N</span><span class="form-dot d">N</span><span class="form-dot l">D</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">12</td>
+                    <td>Béziers ASM</td>
+                    <td class="classement-pts">14</td>
+                    <td>15</td><td>4</td><td>2</td><td>9</td><td>29</td><td>46</td>
+                    <td style="color:var(--sang)">-17</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot l">D</span><span class="form-dot l">D</span><span class="form-dot w">V</span><span class="form-dot l">D</span></div></td>
+                </tr>
+                <tr>
+                    <td class="classement-pos">13</td>
+                    <td>UF Lézignanais</td>
+                    <td class="classement-pts">11</td>
+                    <td>16</td><td>3</td><td>2</td><td>11</td><td>21</td><td>41</td>
+                    <td style="color:var(--sang)">-20</td>
+                    <td><div class="form-dots"><span class="form-dot l">D</span><span class="form-dot l">D</span><span class="form-dot l">D</span><span class="form-dot d">N</span><span class="form-dot l">D</span></div></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPES -->
+<section class="equipes-section section-padding" id="equipes">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,0 1440,0 1440,60 0,20" fill="var(--noir)"/></svg></div>
+    <div class="container">
+        <div class="section-header center reveal">
+            <div class="section-subtitle">Saison 2025 — 2026</div>
+            <h2 class="section-title">Nos Equipes</h2>
+            <div class="accent-line center"></div>
+        </div>
+        <div class="equipes-grid">
+            <div class="equipe-card reveal stagger-1">
+                <div class="equipe-card-bg"><img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_2__tbmdgz.jpg" alt="Seniors R3"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">Ligue</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Régional 3 — Poule B</div>
+                    <div class="equipe-card-name">Seniors R3</div>
+                    <div class="equipe-card-record"><strong>7V</strong> 0N 8D — 8e — 30 buts</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-2">
+                <div class="equipe-card-bg"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_4__tbmdh2.jpg" alt="U18"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">Ligue</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Régional 2</div>
+                    <div class="equipe-card-name">U18 R2</div>
+                    <div class="equipe-card-record"><strong>12V</strong> 3N 2D — En tête</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-3">
+                <div class="equipe-card-bg"><img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/8__sme11i.jpg" alt="U15"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">Ligue</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Régional 1</div>
+                    <div class="equipe-card-name">U15 R1</div>
+                    <div class="equipe-card-record"><strong>9V</strong> 2N 7D</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-4">
+                <div class="equipe-card-bg"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_48__tbs8i4.jpg" alt="U14"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">Ligue</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Régional 1</div>
+                    <div class="equipe-card-name">U14 R1</div>
+                    <div class="equipe-card-record"><strong>12V</strong> 1N 1D — 1/2 finale CDH</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-5">
+                <div class="equipe-card-bg"><img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_5__tbmdh3.jpg" alt="U19"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">Coupe</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Coupe Occitanie</div>
+                    <div class="equipe-card-name">U19 Ligue</div>
+                    <div class="equipe-card-record"><strong>2V</strong> 1D — Coupe d'Occitanie</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-6">
+                <div class="equipe-card-bg"><img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/6__sme11m.jpg" alt="Seniors D3"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge">District</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Départemental 3</div>
+                    <div class="equipe-card-name">Seniors II</div>
+                    <div class="equipe-card-record">Equipe réserve</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-1">
+                <div class="equipe-card-bg"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_49__tbs8i5.jpg" alt="Futsal"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge" style="background:var(--or);color:var(--noir)">Futsal</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Régional 2</div>
+                    <div class="equipe-card-name">Futsal</div>
+                    <div class="equipe-card-record">Football en salle</div>
+                </div>
+            </div>
+            <div class="equipe-card reveal stagger-2">
+                <div class="equipe-card-bg"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_50__tbs8i5.jpg" alt="Vétérans"></div>
+                <div class="equipe-card-overlay"></div>
+                <div class="equipe-card-badge" style="background:var(--noir-5)">District</div>
+                <div class="equipe-card-content">
+                    <div class="equipe-card-category">Loisir</div>
+                    <div class="equipe-card-name">Vétérans</div>
+                    <div class="equipe-card-record">Le plaisir du jeu</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ACTUS -->
+<section class="actus-section section-padding" id="actus">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,20 1440,60 1440,0 0,0" fill="var(--noir-2)"/></svg></div>
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-subtitle">Fil d'actualité</div>
+            <h2 class="section-title">Actualités</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="actus-featured reveal">
+            <div class="actu-card-big">
+                <img src="https://s2.static-footeo.com/uploads/us-mauguio-carnon/news/detections-publication-instagram-45-2__tbokc9.png" alt="Recrutement">
+                <div class="actu-card-big-overlay"></div>
+                <div class="actu-card-big-content">
+                    <span class="actu-tag">Recrutement</span>
+                    <div class="actu-date-text">10 Mars 2026</div>
+                    <h3>Recrutement Saison 26-27 — Foot à 11</h3>
+                    <p>Les inscriptions pour la prochaine saison sont ouvertes ! De U14 à Seniors, rejoignez l'aventure Sang et Or. Contactez-nous pour plus d'informations.</p>
+                </div>
+            </div>
+            <div class="actu-side-list">
+                <div class="actu-card-sm">
+                    <div class="actu-card-sm-img">
+                        <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_3__tbmdh0.jpg" alt="Programme weekend">
+                    </div>
+                    <div class="actu-card-sm-body">
+                        <div class="actu-date-text">12 Mars 2026</div>
+                        <h4>Programme du week-end 14 & 15 mars</h4>
+                    </div>
+                </div>
+                <div class="actu-card-sm">
+                    <div class="actu-card-sm-img">
+                        <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_6__tbmdh4.jpg" alt="Match R3">
+                    </div>
+                    <div class="actu-card-sm-body">
+                        <div class="actu-date-text">6 Mars 2026</div>
+                        <h4>Programme du week-end 7 & 8 mars</h4>
+                    </div>
+                </div>
+                <div class="actu-card-sm">
+                    <div class="actu-card-sm-img">
+                        <img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_7__tbmdh6.jpg" alt="Loto USMC">
+                    </div>
+                    <div class="actu-card-sm-body">
+                        <div class="actu-date-text">9 Fév 2026</div>
+                        <h4>Retour en images sur le loto du club</h4>
+                    </div>
+                </div>
+                <div class="actu-card-sm">
+                    <div class="actu-card-sm-img">
+                        <img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_8__tbmdh8.jpg" alt="Gala USMC">
+                    </div>
+                    <div class="actu-card-sm-body">
+                        <div class="actu-date-text">4 Déc 2025</div>
+                        <h4>Gala de Noël de l'USMC</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie-section section-padding" id="galerie">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,0 1440,0 1440,60 0,20" fill="var(--noir)"/></svg></div>
+    <div class="container">
+        <div class="section-header center reveal">
+            <div class="section-subtitle">Les moments Sang et Or</div>
+            <h2 class="section-title">Galerie Photos</h2>
+            <div class="accent-line center"></div>
+        </div>
+        <div class="galerie-grid reveal">
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18__tbmdgw.jpg" alt="R3 vs Perpignan">
+                <span class="galerie-album-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="var(--or)"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> 165 photos</span>
+                <span class="galerie-item-label">R3 — USMC vs Perpignan OC</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_44__tbs8i2.jpg" alt="CDH U14">
+                <span class="galerie-item-label">CDH U14 — 1/4 de finale</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_45__tbs8i3.jpg" alt="U14 Action">
+                <span class="galerie-item-label">U14 en action</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_1__tbmdgx.jpg" alt="Seniors action">
+                <span class="galerie-item-label">Seniors — Action de jeu</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_46__tbs8i3.jpg" alt="U14 Celebration">
+                <span class="galerie-item-label">Célébration U14</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_47__tbs8i4.jpg" alt="USMC But">
+                <span class="galerie-item-label">But pour l'USMC</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_9__tbmdh9.jpg" alt="Joie R3">
+                <span class="galerie-item-label">Joie après la victoire</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_51__tbs8i6.jpg" alt="Tackle U14">
+                <span class="galerie-item-label">Duel U14</span>
+            </div>
+            <div class="galerie-item" onclick="openLightbox(this)">
+                <img src="https://s3.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/1__sme11j.jpg" alt="Coupe Occitanie U15">
+                <span class="galerie-item-label">Coupe Occitanie U15</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img src="" alt="Photo agrandie" id="lightboxImg">
+</div>
+
+<!-- CLUB -->
+<section class="club-section section-padding" id="club">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,20 1440,60 1440,0 0,0" fill="var(--noir-2)"/></svg></div>
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-subtitle">Depuis toujours</div>
+            <h2 class="section-title">Le Club</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="club-grid">
+            <div class="reveal">
+                <div class="club-text">
+                    <p>L'<strong>Union Sportive Mauguio Carnon</strong> est un club de football ancré au coeur de l'Hérault, à deux pas de Montpellier et de la Méditerranée. Porté par les couleurs <strong>Sang et Or</strong>, le club incarne la passion du football dans une ville de 17 000 habitants aux influences camarguaises et espagnoles.</p>
+                    <div class="club-motto">"Debout toujours. Ensemble plus haut."</div>
+                    <p>Avec <strong>21 équipes</strong> engagées, du football à 11 au futsal en passant par le beach soccer et l'e-sport (double champion départemental et régional), le USMC offre une pratique pour tous. Notre section féminine ne cesse de grandir, des U9F aux seniors.</p>
+                    <p>Le club fonctionne grâce à l'engagement de <strong>60 bénévoles</strong> et autant d'éducateurs qui transmettent chaque jour les valeurs du sport : respect, solidarité et dépassement de soi.</p>
+                </div>
+
+                <!-- Organigramme -->
+                <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-top:2.5rem;letter-spacing:0.05em">Organigramme</h3>
+                <div class="accent-line" style="margin-bottom:1.5rem"></div>
+                <div class="orga-grid">
+                    <div class="orga-card"><div class="orga-role">Président</div><div class="orga-name">Manuel Arandes</div></div>
+                    <div class="orga-card"><div class="orga-role">Vice-Président</div><div class="orga-name">Ludovic Raoult</div></div>
+                    <div class="orga-card"><div class="orga-role">Secrétaire</div><div class="orga-name">Julie Briens</div></div>
+                    <div class="orga-card"><div class="orga-role">Trésorière</div><div class="orga-name">Gaelle Moratal</div></div>
+                </div>
+            </div>
+            <div class="reveal">
+                <div class="club-photo-grid">
+                    <div class="club-photo"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-08-21-15-18_4__tbmdh2.jpg" alt="Equipe USMC"></div>
+                    <div class="club-photo"><img src="https://s2.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_52__tbs8i6.jpg" alt="Jeunes USMC"></div>
+                    <div class="club-photo"><img src="https://s1.static-footeo.com/750/uploads/us-mauguio-carnon/gallery/photo-2026-03-11-19-05-11_53__tbs8i7.jpg" alt="Ambiance USMC"></div>
+                </div>
+                <div class="stats-row" style="margin-top:1.5rem">
+                    <div class="stat-card"><div class="stat-number" data-target="21">0</div><div class="stat-label">Equipes</div></div>
+                    <div class="stat-card"><div class="stat-number" data-target="400" data-suffix="+">0</div><div class="stat-label">Licenciés</div></div>
+                    <div class="stat-card"><div class="stat-number" data-target="60">0</div><div class="stat-label">Bénévoles</div></div>
+                    <div class="stat-card"><div class="stat-number" data-target="60">0</div><div class="stat-label">Educateurs</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section class="partenaires-section section-padding" id="partenaires">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,0 1440,0 1440,60 0,20" fill="var(--noir)"/></svg></div>
+    <div class="container">
+        <div class="section-header center reveal">
+            <div class="section-subtitle">Ils nous soutiennent</div>
+            <h2 class="section-title">Partenaires</h2>
+            <div class="accent-line center"></div>
+        </div>
+        <div class="partenaires-grid reveal">
+            <div class="partenaire-item"><span>Partenaire 1</span></div>
+            <div class="partenaire-item"><span>Partenaire 2</span></div>
+            <div class="partenaire-item"><span>Partenaire 3</span></div>
+            <div class="partenaire-item"><span>Partenaire 4</span></div>
+            <div class="partenaire-item"><span>Partenaire 5</span></div>
+            <div class="partenaire-item"><span>Partenaire 6</span></div>
+            <div class="partenaire-item"><span>Partenaire 7</span></div>
+            <div class="partenaire-item"><span>Partenaire 8</span></div>
+            <div class="partenaire-item"><span>Partenaire 9</span></div>
+            <div class="partenaire-item"><span>Partenaire 10</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section section-padding" id="contact">
+    <div class="angular-top"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,20 1440,60 1440,0 0,0" fill="var(--noir-2)"/></svg></div>
+    <div class="container">
+        <div class="section-header reveal">
+            <div class="section-subtitle">Rejoignez-nous</div>
+            <h2 class="section-title">Contact</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="reveal">
+                <div class="contact-item">
+                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="var(--noir-3)"/></svg></div>
+                    <div><div class="contact-label">Adresse</div><div class="contact-value">Avenue Gaston Baissette<br>34130 Mauguio, France</div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                    <div><div class="contact-label">Téléphone</div><div class="contact-value">04 67 29 42 31</div></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6" fill="none" stroke="var(--or)" stroke-width="2"/></svg></div>
+                    <div><div class="contact-label">Email</div><div class="contact-value">usmauguiocarnon@gmail.com</div></div>
+                </div>
+                <div class="contact-socials">
+                    <a href="https://www.facebook.com/USMauguioCarnon" target="_blank" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="https://www.instagram.com/usmauguiocarnon/" target="_blank" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg></a>
+                </div>
+                <!-- Map placeholder -->
+                <div style="margin-top:2rem;background:var(--noir-3);height:200px;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.8!2d4.0103!3d43.6178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b6b0a0a0a0a0a0%3A0x0!2sAvenue+Gaston+Baissette%2C+34130+Mauguio!5e0!3m2!1sfr!2sfr!4v1" width="100%" height="200" style="border:0;filter:grayscale(80%) invert(92%) contrast(85%)" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+            <form class="contact-form reveal" onsubmit="event.preventDefault();this.querySelector('button').textContent='Message envoyé !';this.querySelector('button').style.background='var(--vert)'">
+                <div class="form-row">
+                    <div class="form-group"><label>Nom</label><input type="text" placeholder="Votre nom" required></div>
+                    <div class="form-group"><label>Prénom</label><input type="text" placeholder="Votre prénom" required></div>
+                </div>
+                <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com" required></div>
+                <div class="form-group"><label>Téléphone</label><input type="tel" placeholder="06 XX XX XX XX"></div>
+                <div class="form-group">
+                    <label>Sujet</label>
+                    <select required>
+                        <option value="">— Choisir un sujet —</option>
+                        <option>Inscription / Licence</option>
+                        <option>Recrutement joueur</option>
+                        <option>Recrutement éducateur</option>
+                        <option>Partenariat / Sponsor</option>
+                        <option>Renseignements généraux</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Message</label><textarea placeholder="Votre message..." required></textarea></div>
+                <button type="submit" class="btn btn-primary" style="align-self:flex-start">Envoyer <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div style="display:flex;align-items:center;gap:0.7rem">
+                    <img src="https://s1.static-footeo.com/100/uploads/us-mauguio-carnon/logo__76jda0wpx.png" alt="USMC" style="height:45px;border-radius:4px">
+                    <div class="nav-club-name">US MAUGUIO <span style="color:var(--or)">CARNON</span></div>
+                </div>
+                <p>Union Sportive Mauguio Carnon. Club de football de l'Hérault affilié FFF. Sang et Or depuis toujours. Debout toujours, ensemble plus haut.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="#matchs">Matchs & Résultats</a>
+                <a href="#classement">Classement</a>
+                <a href="#equipes">Nos Equipes</a>
+                <a href="#actus">Actualités</a>
+                <a href="#galerie">Galerie Photos</a>
+            </div>
+            <div class="footer-col">
+                <h4>Le Club</h4>
+                <a href="#club">Notre histoire</a>
+                <a href="#club">Organigramme</a>
+                <a href="#">Règlement intérieur</a>
+                <a href="#">Label FFF</a>
+                <a href="#partenaires">Partenaires</a>
+            </div>
+            <div class="footer-col">
+                <h4>Pratiques</h4>
+                <a href="#equipes">Football 11</a>
+                <a href="#equipes">Futsal</a>
+                <a href="#">Beach Soccer</a>
+                <a href="#">E-Sport</a>
+                <a href="#">Fit Foot</a>
+                <a href="#">Féminines</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 US Mauguio Carnon — Tous droits réservés</span>
+            <span>Avenue Gaston Baissette, 34130 Mauguio — 04 67 29 42 31</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>30));
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>{
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+    document.body.style.overflow = mobileMenu.classList.contains('active')?'hidden':'';
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    document.body.style.overflow='';
+}));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+        const t=document.querySelector(this.getAttribute('href'));
+        if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-70,behavior:'smooth'})}
+    });
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+    const scrollY = window.scrollY + 100;
+    sections.forEach(s=>{
+        const top = s.offsetTop - 80;
+        const bottom = top + s.offsetHeight;
+        const id = s.getAttribute('id');
+        const link = document.querySelector('.nav-links a[href="#'+id+'"]');
+        if(link) link.classList.toggle('active', scrollY >= top && scrollY < bottom);
+    });
+});
+
+// Matchs tabs
+document.querySelectorAll('.matchs-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+        document.querySelectorAll('.matchs-tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        document.getElementById('tab-upcoming').style.display = target==='upcoming'?'grid':'none';
+        document.getElementById('tab-results').style.display = target==='results'?'grid':'none';
+    });
+});
+
+// Scroll reveal
+const revealObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// Counter animation
+const counterObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            const el=e.target,target=parseInt(el.dataset.target),suffix=el.dataset.suffix||'',start=performance.now();
+            function update(now){
+                const p=Math.min((now-start)/2000,1);
+                const eased=1-Math.pow(1-p,3);
+                el.textContent=Math.round(eased*target)+suffix;
+                if(p<1)requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+            counterObs.unobserve(el);
+        }
+    });
+},{threshold:0.5});
+document.querySelectorAll('.stat-number[data-target]').forEach(el=>counterObs.observe(el));
+
+// Lightbox
+function openLightbox(el){
+    const img=el.querySelector('img');
+    if(img){
+        document.getElementById('lightboxImg').src=img.src;
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow='hidden';
+    }
+}
+function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>
